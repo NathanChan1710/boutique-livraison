@@ -42,4 +42,4 @@ jobs:
         run: npm ci
 
       - name: Exécuter les tests
-        run: npm test -- --corverage
+        run: npm test -- --coverage
