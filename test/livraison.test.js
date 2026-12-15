@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { calculerFrais } from '../src/livraison.js'
+import { calculerFraisRetrait } from '../src/livraison.js'
 
 describe('calculerFrais', () => {
   it('facture 4,90 € sous 50 €', () => {
@@ -20,5 +21,11 @@ describe('livraison express', () => {
   it('facture 9,90 € en express, quel que soit le montant', () => {
     expect(calculerFrais(30, true)).toBe(9.9)
     expect(calculerFrais(80, true)).toBe(9.9)
+  })
+})
+
+describe('retrait en magasin', () => {
+  it('facture 0 € pour le retrait en magasin', () => {
+    expect(calculerFraisRetrait()).toBe(0)
   })
 })
