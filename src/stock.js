@@ -1,0 +1,12 @@
+// src/stock.js
+export function verifierStock(stock, produitId, quantite) {
+  if (typeof quantite !== 'number' || !Number.isInteger(quantite) || quantite <= 0) {
+    throw new Error('Quantité invalide')
+  }
+
+  if (!Object.prototype.hasOwnProperty.call(stock, produitId)) {
+    throw new Error('Produit inconnu')
+  }
+
+  return quantite <= stock[produitId]
+}
